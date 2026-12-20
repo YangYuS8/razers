@@ -43,7 +43,7 @@ jobs:
       - name: Update Release PR or create tag and GitHub Release
         id: release
         if: github.event_name != 'workflow_dispatch' || inputs.tag == ''
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: Refresh Cargo.lock in the Release PR
@@ -112,7 +112,7 @@ jobs:
         with:
           ref: ${{ needs.automate.outputs.tag }}
           persist-credentials: false
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.13'
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
